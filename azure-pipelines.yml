@@ -1,0 +1,26 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+
+trigger:
+  - main
+
+variables:
+  dockerRegistryServiceConnection: 'rajvanconection'
+  containerRegistry: 'newacr99.azurecr.io'
+  repository: 'rajvan'
+  dockerfilepath: '$(Build.SourcesDirectory)/Dockerfile'
+  buildContext: '$- task: Docker@2
+  inputs:
+stages:
+  - stage: buildstage
+    displayName: Docker Build Stage
+
+    jobs:
+      - job: buildjob
+        displayName: Docker Build and Push
+           
+
+
